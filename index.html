@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sheets Manager</title>
+    <link rel="stylesheet" href="./styles.css?v=5" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Sheets Manager</h1>
+
+      <section class="panel">
+        <div class="row controls">
+          <button id="signInBtn">Sign in with Google</button>
+          <button id="refreshBtn" disabled>Refresh</button>
+          <button id="signOutBtn" disabled>Sign out</button>
+        </div>
+
+        <div class="row">
+          <label for="nameFilter">Filter by NAME (fuzzy, case-insensitive)</label>
+          <input
+            id="nameFilter"
+            type="text"
+            placeholder="Type a name..."
+            disabled
+          />
+        </div>
+
+        <div class="row add-col">
+          <label for="newColumnName">Add column</label>
+          <input
+            id="newColumnName"
+            type="text"
+            placeholder="New column header"
+            disabled
+          />
+          <button id="addColumnBtn" disabled>Add</button>
+        </div>
+
+        <div class="row add-record">
+          <button id="addRecordBtn" disabled>Add record</button>
+        </div>
+
+        <p id="status">Not signed in.</p>
+      </section>
+
+      <section class="panel">
+        <div class="table-wrap">
+          <table id="sheetTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="addRecordOverlay" class="modal-overlay" hidden>
+        <div class="modal">
+          <div class="modal-header">
+            <h2>Add record</h2>
+            <button id="closeAddRecordBtn" type="button" aria-label="Close">×</button>
+          </div>
+
+          <form id="addRecordForm">
+            <div id="addRecordFields" class="field-grid"></div>
+            <div class="modal-actions">
+              <button id="saveRecordBtn" type="button" disabled>Save record</button>
+              <button id="cancelRecordBtn" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./app.js?v=6"></script>
+  </body>
+</html>
